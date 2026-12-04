@@ -9,8 +9,11 @@ PAYMENT_PROVIDER=stub        # stub | liqpay
 DELIVERY_PROVIDER=stub       # stub | nova_poshta
 PRINT_RENDERER=stub          # stub | fabric
 EMAIL_PROVIDER=console       # console | resend
+AUTH_EMAIL_MODE=stub         # stub | real
 DEMO_MODE=true
 ```
+
+`AUTH_EMAIL_MODE=stub` створює підтверджений акаунт через Supabase Admin API без листа. Це демо-режим: у реальному продукті поверніть `real` і налаштуйте поштового провайдера.
 
 ## 1. PaymentProvider
 
@@ -118,6 +121,10 @@ Stub:
 4. Print stub: `print_jobs` стає `ready`, `print_files` має direct і mirrored.
 5. Email stub: лист у лог, `notifications` створено.
 6. Повторний webhook/dev success не дублює замовлення або платіж.
+
+## 5.1. Artwork у demo
+
+Двоетапний upload зберігає байти в `files.metadata.dataBase64`, бо Supabase Storage bucket і CDN не завжди налаштовані. Це demo-заглушка: після створення bucket `private-files` замініть PUT на signed URL Supabase Storage і приберіть base64 з metadata.
 
 ## 6. Що не робити
 
