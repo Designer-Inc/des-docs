@@ -2,6 +2,14 @@
 
 Усі зміни контракту «Дизайнер». Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версіонування: [Semantic Versioning](https://semver.org/lang/uk/).
 
+## [1.2.0] - 2026-12-11
+
+### Added
+
+- `GET /files/{fileId}` повертає вміст файлу для аватарів і бібліотеки бренду.
+- `GET /delivery/methods` повертає способи доставки з ціною й очікуваними днями.
+- Upload kind `avatar` для зображень профілю.
+
 ## [Unreleased]
 
 ### Added
