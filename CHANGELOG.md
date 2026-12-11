@@ -2,6 +2,12 @@
 
 Усі зміни контракту «Дизайнер». Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версіонування: [Semantic Versioning](https://semver.org/lang/uk/).
 
+## [1.2.1] - 2026-12-11
+
+### Fixed
+
+- Seed містить додаткові демо-товари Oversize Hoodie, Enamel Mug, Poster A2, Canvas Tote і Heavy T-shirt, які вже використовує frontend.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
