@@ -2,6 +2,13 @@
 
 Усі зміни контракту «Дизайнер». Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версіонування: [Semantic Versioning](https://semver.org/lang/uk/).
 
+## [1.3.0] - 2026-12-12
+
+### Added
+
+- `GET /admin/author-bonuses`: список винагород авторів із фільтром за статусом.
+- `POST /admin/author-bonuses/{bonusId}/mark-paid`: позначення винагороди виплаченою з аудитом і сповіщенням автора.
+
 ## [1.2.1] - 2026-12-11
 
 ### Fixed
