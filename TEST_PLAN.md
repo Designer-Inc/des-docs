@@ -72,8 +72,13 @@
 | NFR-06 Дані картки не проходять через сервер | E2E-01; `/dev/payment` | Пройдено |
 | FR-15 DPI < 72 блокує checkout | `lib/dpi.test.ts`, quote warnings | Пройдено на unit-рівні |
 | FR-01..FR-03 Каталог і товар | E2E-12, регресія | Пройдено |
-| FR-10..FR-18 Конструктор | E2E-12; upload/designs tests | Пройдено: upload, DPI, чернетка, додавання в кошик; публікація й модерація — v1.1 |
-| FR-23, FR-26, FR-30, FR-31 | — | v1.1 |
+| FR-10..FR-18 Конструктор | E2E-12; upload/designs tests | Пройдено: upload, DPI, шари, autosave, публікація, fork, версії |
+| FR-23 Банківський перерахунок | E2E-01; `routes/invoices.ts` | Пройдено: PDF рахунку й ручне підтвердження оплати |
+| FR-26, FR-27 B2B-реквізити й векторний логотип | upload/company tests | Пройдено: реквізити, завантаження AI/EPS/PDF |
+| FR-30, FR-31 Список імен | personalization tests | Пройдено: CSV/XLSX, перевірка найдовшого імені |
+| FR-32..FR-39 Публікація, модерація, скарги | moderation/designs tests | Пройдено |
+| FR-40..FR-46 Адмінка | admin tests, UI | Пройдено, крім автоматичної зони друку (US25) |
+| FR-47, FR-48 Сповіщення й email | email tests | Пройдено: 10 шаблонів, Resend або console |
 
 ## 7. Докази прогону 04.12.2026
 
@@ -81,14 +86,14 @@
 - UI E2E (Playwright): `DZ-20261204-13B9A942`, 1 шт + доставка 80 грн, total 630 грн, статус «Друкується», деталі й таймлайн відкриваються.
 - Повтор `POST /orders` з тим самим ключем повернув той самий `order.id`.
 - Конструктор → кошик: PNG 1280×1600 → чернетка → quote 144 DPI warning → замовлення `DZ-20261204-611A6747` (1180 грн) → оплата success → `on_moderation` з `designVersionId`.
-- Backend: 421 тест у 46 файлах; frontend: 54 тести у 11 файлах; build успішний.
-- Додано unit-тести на межі canvas, file locks, view count, оплату, email, cron і upload limits.
+- Backend: 431 тест у 49 файлах; frontend: 54 тести у 11 файлах; build успішний.
+- Додано unit-тести на межі canvas, file locks, view count, оплату, email, cron, upload limits, доступ до файлів і винагороди авторів.
 
 ## 8. Відомі обмеження
 
 - Production Worker має `DEMO_MODE=false`. Stub-оплата віддає 503, поки не задані `PAYMENT_PROVIDER=liqpay` і ключі LiqPay. Вмикати `DEMO_MODE=true` у production заборонено.
 - Email за замовчуванням `console`; Resend вмикається `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM`.
 - Байти artwork у demo зберігаються в `files.metadata`, а не в Supabase Storage: `shortcut` до появи bucket/CDN.
-- Друк лишається stub-renderer: він не робить Fabric-паритет, CMYK, bleed і safe area.
-- E2E Playwright, RLS-тести, k6 і axe не додані в CI; RTM у Drive не оновлений після 11.12.
-- Реальні інтеграції замінені заглушками за `STUBS.md`; їх приймання потребує sandbox-ключів.
+- Друк лишається stub-renderer: він не робить Fabric-паритет, CMYK, bleed і safe area. Автоматичні файли створюються для `personalization_index=0`; файли з іменами адміністратор завантажує вручну на `/admin/print`.
+- E2E Playwright, RLS-тести, k6 і axe не додані в CI; RTM у Drive не оновлений після 12.12.
+- Реальні інтеграції Нової Пошти й друкарні замінені заглушками; LiqPay і Resend мають адаптери, але потребують ключів.
