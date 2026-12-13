@@ -2,12 +2,21 @@
 
 Усі зміни контракту «Дизайнер». Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версіонування: [Semantic Versioning](https://semver.org/lang/uk/).
 
-## [1.3.0] - 2026-12-12
+## [1.4.0] - 2026-12-13
 
 ### Added
 
 - `GET /admin/author-bonuses`: список винагород авторів із фільтром за статусом.
 - `POST /admin/author-bonuses/{bonusId}/mark-paid`: позначення винагороди виплаченою з аудитом і сповіщенням автора.
+- `PublicConfig.holiday` з дедлайном новорічного замовлення й активними святковими знижками.
+- `estimatedDeliveryDate`, `arrivesBeforeNewYear` у доставці та кошику; `discountEndsAt` у відповіді кошика.
+- `DiscountTier.startsAt`/`endsAt` для знижок з обмеженим вікном.
+- Підказка `des_session=1`, яку frontend читає замість HttpOnly refresh cookie.
+- `avatar` у `file_kind`, щоб схема збігалася з upload kind із 1.2.0.
+
+### Changed
+
+- `discount_tiers` отримує nullable `starts_at`/`ends_at`; tier без дат діє постійно.
 
 ## [1.2.1] - 2026-12-11
 
