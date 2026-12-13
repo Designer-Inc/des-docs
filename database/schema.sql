@@ -277,7 +277,11 @@ create table public.discount_tiers (
   min_quantity      integer not null check (min_quantity >= 1),
   discount_percent  numeric(5,2) not null check (discount_percent between 0 and 100),
   is_active         boolean not null default true,
-  created_at        timestamptz not null default now()
+  starts_at         timestamptz,            -- null = діє від створення
+  ends_at           timestamptz,            -- null = безстроково (акції: новорічна −10%)
+  created_at        timestamptz not null default now(),
+  constraint discount_tiers_schedule_chk
+    check (starts_at is null or ends_at is null or starts_at < ends_at)
 );
 
 create unique index discount_tiers_scope_uq
