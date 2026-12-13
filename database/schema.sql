@@ -74,7 +74,7 @@ create type public.user_status as enum ('active', 'blocked', 'deleted');
 
 create type public.file_kind as enum (
   'artwork', 'vector', 'brand_asset', 'personalization_list',
-  'print_file', 'product_image', 'preview', 'invoice'
+  'print_file', 'product_image', 'preview', 'avatar', 'invoice'
 );
 create type public.file_status as enum ('pending', 'ready', 'failed', 'deleted');
 create type public.file_visibility as enum ('public', 'private');
