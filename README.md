@@ -170,3 +170,18 @@ docker rm -f dyzainer-pg
 ## Джерела
 
 Матеріали команди в Google Drive: `Team_4_2026`, папки `Лаб-1`...`Лаб-8`, зокрема Product Vision v1.1, SRS, Requirements, NFR Specification, Product Backlog, Use Case Specification, User Roles, User Personas, ER Diagram, System Architecture Diagram, Seq: Order->Payment, Seq: Moderation.
+
+## Команда
+
+Склад на момент релізу v1.0.2.
+
+| Учасник | Роль |
+| --- | --- |
+| Владислав Майданюк | PM/PO |
+| Євгеній Цасюк | BA |
+| Артем Сириця | UX/UI |
+| Роман Кордибан | Tech Lead, Scrum Master |
+| Микита Павлюк | Frontend |
+| Богдан Луханін | Backend |
+| Влад Курашев | Backend |
+| Артем Приутеса | QA |
